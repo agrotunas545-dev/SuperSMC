@@ -1,35 +1,44 @@
-# SuperSMC
+# SuperSMC EA
 
-MetaTrader 5 indicator combining market structure and fair value gaps, squeeze momentum, and Supertrend signals.
+MetaTrader 5 Expert Advisor combining SMC market structure, optional fair value gap filtering, squeeze momentum, and Supertrend signals.
 
-## Indicator
+## Expert Advisor
 
-`MQL5/Indicators/SuperSMC.mq5`
+`MQL5/Experts/SuperSMC_EA.mq5`
 
 Features:
 
-- Supertrend lines based on Wilder ATR.
-- SMC structure tracking with BOS and CHoCH lines.
-- Current structure lines and optional Fibonacci levels.
-- Three-candle fair value gaps with mitigation coloring.
-- Squeeze state and momentum value in an on-chart dashboard.
-- Confluence buy/sell arrows and optional alerts.
+- Entries only after a new bar starts, using the previously closed candle.
+- Confluence signals from Supertrend, SMC structure, and squeeze momentum.
+- Optional three-candle FVG entry filter.
+- Automatic BUY/SELL orders with stop loss and take profit.
+- Risk-based lot sizing or a fixed lot size.
+- Optional position reversal on an opposite signal and a maximum-spread filter.
 
 ## Installation
 
-1. Copy `SuperSMC.mq5` to the MT5 data folder at `MQL5/Indicators/`.
-2. Restart MT5 or refresh the Navigator panel.
-3. Attach **SuperSMC** to a chart.
+1. Copy `SuperSMC_EA.mq5` to the MT5 data folder at `MQL5/Experts/`.
+2. Open it in MetaEditor and compile it with **F7**.
+3. Attach **SuperSMC EA** to a chart and enable **Algo Trading** in MT5.
+4. Test it in Strategy Tester and on a demo account before live use.
+
+## Trading inputs
+
+- `StopLossPoints` and `TakeProfitPoints` are expressed in points. On a 5-digit symbol, 10 points equal 1 pip.
+- `UseFixedLot=true` uses `FixedLot`; otherwise position size is calculated from `RiskPercent` and the stop-loss distance.
+- `CloseOppositeOnSignal=true` closes an opposite position before opening a new one.
+- `UseFVGFilter=true` additionally requires a bullish or bearish FVG on the signal candle.
+- `MaxSpreadPoints=0` disables the spread filter.
 
 ## Calculation and signals
 
-The indicator recalculates only when a new bar starts. Bar 0 is excluded from signals and plots, so signals are generated from closed candles and do not move intra-bar.
+The EA recalculates only when a new signal-timeframe bar starts. Bar 0 is excluded from entries, so signals are generated from closed candles and do not change intra-bar.
 
 With the confluence filter enabled, a buy signal requires bullish Supertrend, positive momentum, bullish structure alignment, and either a bullish BOS/CHoCH or a bullish Supertrend flip. Sell signals use the inverse conditions. Disable the filter to use Supertrend flips aligned with momentum only.
 
 ## Risk notice
 
-No indicator or trading strategy guarantees profit. Test signals on historical data and a demo account before using them live.
+No Expert Advisor or trading strategy guarantees profit. Test entries, stops, position sizing, spreads, and broker execution before using this EA live.
 
 ## Attribution
 
