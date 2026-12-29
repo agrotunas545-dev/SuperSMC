@@ -499,8 +499,8 @@ void Calculate(const int rates_total, const datetime &time[], const double &high
 
       double highBreakPrice = BreakWithBody ? close[i] : high[i];
       double lowBreakPrice = BreakWithBody ? close[i] : low[i];
-      bool highBroken = highBreakPrice > StructHigh[i] && i > StructHighStart[i];
-      bool lowBroken = lowBreakPrice < StructLow[i] && i > StructLowStart[i];
+      bool highBroken = highBreakPrice > StructHigh[i] && i < StructHighStart[i];
+      bool lowBroken = lowBreakPrice < StructLow[i] && i < StructLowStart[i];
       int eventType = 0;
       double eventPrice = 0.0;
       int eventStart = 0;
