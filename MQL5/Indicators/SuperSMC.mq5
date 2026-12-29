@@ -3,6 +3,7 @@
 #property copyright "SuperSMC"
 #property version "1.00"
 #property indicator_chart_window
+#property indicator_buffers 2
 #property indicator_plots 2
 #property indicator_label1 "Supertrend Bullish"
 #property indicator_label2 "Supertrend Bearish"
@@ -587,7 +588,7 @@ void Calculate(const int rates_total, const datetime &time[], const double &high
 
 int OnInit()
 {
-   IndicatorSetInteger(INDICATOR_SHORTNAME, "SuperSMC");
+   IndicatorSetString(INDICATOR_SHORTNAME, "SuperSMC");
    IndicatorSetInteger(INDICATOR_DIGITS, _Digits);
    PlotIndexSetDouble(0, PLOT_EMPTY_VALUE, EMPTY_VALUE);
    PlotIndexSetDouble(1, PLOT_EMPTY_VALUE, EMPTY_VALUE);
